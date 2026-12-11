@@ -1,0 +1,212 @@
+/* The Gefilte Revival — simple site styles */
+
+:root {
+    --paper: #f4efe6;
+    --paper-dark: #e9e1d3;
+    --ink: #1c2a3a;
+    --ink-soft: #4a5566;
+    --accent: #b5402c;
+    --rule: #d6ccbb;
+    --display: "Bitter", Georgia, serif;
+    --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--ink); }
+
+h1, h2, h3 {
+    font-family: var(--display);
+    line-height: 1.2;
+    margin: 0 0 0.5em;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Header */
+.site-header {
+    border-bottom: 1px solid var(--rule);
+}
+
+.site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.site-header .brand {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.site-header nav a {
+    margin-left: 20px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.site-header nav a:hover { color: var(--accent); }
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 32px 0 48px;
+}
+
+.hero img {
+    width: 100%;
+    max-width: 520px;
+    /* the logo file has a lot of empty space at the bottom */
+    aspect-ratio: 1024 / 600;
+    object-fit: cover;
+    object-position: 50% 20%;
+}
+
+.hero .tagline {
+    font-size: 1.25rem;
+    color: var(--ink-soft);
+    margin: 0;
+}
+
+/* Sections */
+section {
+    padding: 56px 0;
+    border-top: 1px solid var(--rule);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 36px;
+    align-items: start;
+}
+
+.about-grid img {
+    width: 100%;
+    border-radius: 4px;
+}
+
+.callout {
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: var(--paper-dark);
+    border-left: 4px solid var(--accent);
+}
+
+.callout p { margin: 0; }
+
+/* Songs */
+.song-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.song-list li {
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 300px);
+    gap: 16px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.song-list .title {
+    font-weight: 600;
+}
+
+.song-list .note {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    font-weight: 400;
+}
+
+.song-list audio { width: 100%; height: 36px; }
+
+.more-link { margin-top: 20px; }
+
+/* Release */
+.release {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.release img { width: 100%; border-radius: 4px; }
+
+/* Videos */
+.video-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.video-list li { padding: 6px 0; }
+
+/* Buttons */
+.button {
+    display: inline-block;
+    padding: 10px 22px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+.button:hover { background: var(--accent); color: var(--paper); }
+
+/* Footer */
+.site-footer {
+    border-top: 1px solid var(--rule);
+    padding: 32px 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+}
+
+.site-footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 640px) {
+    .site-header nav { display: none; }
+    .about-grid,
+    .release,
+    .song-list li { grid-template-columns: 1fr; }
+    .about-grid img { max-width: 260px; }
+    .release img { max-width: 200px; }
+    h2 { font-size: 1.6rem; }
+}
